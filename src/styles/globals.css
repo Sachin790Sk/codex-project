@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-night text-slate-100;
+  font-feature-settings: "ss01", "ss02";
+}
+
+main {
+  min-height: calc(100vh - 200px);
+}
+
+.text-glow {
+  text-shadow: 0 0 12px rgba(76, 255, 122, 0.35);
+}
+
+.bg-grid {
+  background-size: 36px 36px;
+}
+
+.noise-overlay {
+  mix-blend-mode: screen;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.card {
+  @apply bg-panel/90 border border-white/5 rounded-2xl shadow-card;
+}
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: rgba(76, 255, 122, 0.6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
